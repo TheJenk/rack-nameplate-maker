@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rack Nameplate Maker</title>
+    <meta name="description" content="Type a name, spin the 3D preview and download a snap-in nameplate STL for hex-ventilated mini racks." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <form id="controls" autocomplete="off">
+        <header>
+          <h1>Rack Nameplate Maker</h1>
+          <p>Make a nameplate that snaps into the hex vents on a 3D-printed mini rack.</p>
+        </header>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" spellcheck="false" autocapitalize="off" aria-describedby="status hint" />
+          <div class="usage">
+            <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+            <span id="count"></span>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+          <p id="hint" class="hint"></p>
+        </div>
+
+        <fieldset>
+          <legend>Clip fit</legend>
+          <div class="segments">
+            <label><input type="radio" name="fit" value="tight" /><span>Tight</span></label>
+            <label><input type="radio" name="fit" value="standard" checked /><span>Standard</span></label>
+            <label><input type="radio" name="fit" value="loose" /><span>Loose</span></label>
+          </div>
+          <p class="hint">
+            Not sure? <button type="button" id="test-clip" class="link">Download a single test clip</button>
+            and try it in your rack first.
+          </p>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" id="border" checked /> Border line around the name</label>
+
+        <div class="download">
+          <button type="submit" id="download" disabled>Download STL</button>
+          <p id="size" class="hint"></p>
+        </div>
+
+        <details>
+          <summary>How to print and fit it</summary>
+          <ul>
+            <li>Print it as it loads: lettering on the bed, clips pointing up, no supports.</li>
+            <li>Use 3 or 4 walls so the clip arms come out solid.</li>
+            <li>PETG flexes best. PLA works if you press gently.</li>
+            <li>Press over each pair of clips until it clicks. To remove it, squeeze each pair from behind and push.</li>
+            <li>The clips stick out 2.6 mm behind the hex, so leave a little room there.</li>
+          </ul>
+          <p>
+            Fits pointed-top hex vents spaced 12 mm apart, with 10.4 mm openings and a center row
+            13 mm deep, like the Lab Rax ventilated horizontal edge.
+          </p>
+        </details>
+      </form>
+
+      <section id="stage" aria-label="3D preview">
+        <canvas id="view" tabindex="0" aria-label="Nameplate preview. Drag to spin, scroll to zoom, or use the arrow keys."></canvas>
+        <p id="loading">Loading the 3D tools…</p>
+        <div class="toolbar">
+          <div class="segments" role="group" aria-label="View">
+            <button type="button" data-view="front">Front</button>
+            <button type="button" data-view="back">Back</button>
+          </div>
+          <label class="check"><input type="checkbox" id="panel" /> Show on rack</label>
+          <div class="swatches" role="radiogroup" aria-label="Preview color"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

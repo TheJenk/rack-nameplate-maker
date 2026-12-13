@@ -1,0 +1,22 @@
+{
+  "name": "rack-nameplate-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type a name, spin the preview, download a snap-in nameplate STL for hex-ventilated mini racks.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "specimen": "node scripts/specimen.mjs"
+  },
+  "dependencies": {
+    "manifold-3d": "^4.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
